@@ -23,9 +23,6 @@ jobs:
         uses: baptiste0928/cargo-install@v3.4.0
         with:
           crate: cargo-semver-checks
-          version: '0.49.0'
+          version: '0.52.0'
       - name: run check-release
-      # semver checks doesn't respect cargo.lock,
-      # so we (manually...) pin to the rust-toolchain version
-      # to reduce the possibility for problems
-        run: cargo +1.92.0 semver-checks check-release
+        run: cargo semver-checks check-release
